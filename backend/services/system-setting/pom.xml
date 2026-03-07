@@ -175,7 +175,9 @@
         <dependency>
             <groupId>io.metersphere</groupId>
             <artifactId>monitoring-engine</artifactId>
-            <version>${monitoring-engine.revision}</version>
+            <version>1.0.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/lib/monitoring-engine-3.3.jar</systemPath>
         </dependency>
         <!-- velocity 模板引擎 -->
         <dependency>
