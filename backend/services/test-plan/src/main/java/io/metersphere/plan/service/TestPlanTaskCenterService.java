@@ -6,8 +6,8 @@ import io.metersphere.api.dto.definition.ExecuteReportDTO;
 import io.metersphere.api.dto.report.ReportDTO;
 import io.metersphere.api.mapper.ExtApiScenarioReportMapper;
 import io.metersphere.api.service.ApiTaskCenterService;
-import io.metersphere.engine.EngineFactory;
-import io.metersphere.engine.MsHttpClient;
+import io.metersphere.execute.engine.dispatch.LocalEngine;
+import io.metersphere.execute.engine.runner.LocalHttpClient;
 import io.metersphere.plan.mapper.ExtTestPlanReportMapper;
 import io.metersphere.project.domain.Project;
 import io.metersphere.project.mapper.ProjectMapper;
@@ -341,9 +341,9 @@ public class TestPlanTaskCenterService {
             if (isK8SResourcePool) {
                 SubListUtils.dealForSubList(reportList, 100, (subList) -> {
                     try {
-                        TestResourceDTO testResourceDTO = new TestResourceDTO();
-                        BeanUtils.copyBean(testResourceDTO, testResourcePoolDTO.getTestResourceReturnDTO());
-                        EngineFactory.stopApiTask(subList, testResourceDTO);
+                        for (String taskId : subList) {
+                            LocalEngine.stopApiTask(taskId);
+                        }
                     } catch (Exception e) {
                         LogUtils.error(e);
                     }
@@ -361,15 +361,16 @@ public class TestPlanTaskCenterService {
                          List<String> reportList,
                          List<TestResourceNodeDTO> nodesList) {
         nodesList.parallelStream().forEach(node -> {
-            String endpoint = MsHttpClient.getEndpoint(node.getIp(), node.getPort());
             //需要去除取消勾选的report
             if (CollectionUtils.isNotEmpty(request.getExcludeIds())) {
                 reportList.removeAll(request.getExcludeIds());
             }
             SubListUtils.dealForSubList(reportList, 100, (subList) -> {
                 try {
-                    LogUtils.info(String.format("开始发送停止请求到 %s 节点执行", endpoint), subList.toString());
-                    MsHttpClient.stopApiTask(endpoint, subList);
+                    LogUtils.info("Stopping tasks locally: {}", subList.toString());
+                    for (String taskId : subList) {
+                        LocalEngine.stopApiTask(taskId);
+                    }
                 } catch (Exception e) {
                     LogUtils.error(e);
                 }

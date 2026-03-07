@@ -6,8 +6,8 @@ import io.metersphere.api.dto.definition.ExecuteReportDTO;
 import io.metersphere.api.dto.report.ReportDTO;
 import io.metersphere.api.mapper.ExtApiReportMapper;
 import io.metersphere.api.mapper.ExtApiScenarioReportMapper;
-import io.metersphere.engine.EngineFactory;
-import io.metersphere.engine.MsHttpClient;
+import io.metersphere.execute.engine.dispatch.LocalEngine;
+import io.metersphere.execute.engine.runner.LocalHttpClient;
 import io.metersphere.project.domain.Project;
 import io.metersphere.project.mapper.ProjectMapper;
 import io.metersphere.sdk.constants.*;
@@ -314,7 +314,7 @@ public class ApiTaskCenterService {
             try {
                 TestResourceDTO testResourceDTO = new TestResourceDTO();
                 BeanUtils.copyBean(testResourceDTO, testResourcePoolDTO.getTestResourceReturnDTO());
-                EngineFactory.stopApiTask(subList, testResourceDTO);
+                LocalEngine.stopApiTask(subList.get(0));
             } catch (Exception e) {
                 LogUtils.error(e);
             } finally {
@@ -401,13 +401,14 @@ public class ApiTaskCenterService {
         }
 
         nodesList.parallelStream().forEach(node -> {
-            String endpoint = MsHttpClient.getEndpoint(node.getIp(), node.getPort());
             TaskResultDTO result = createStoppedTaskResult();
 
             SubListUtils.dealForSubList(reportList, 100, subList -> {
                 try {
-                    LogUtils.info(String.format("开始发送停止请求到 %s 节点执行", endpoint), subList.toString());
-                    MsHttpClient.stopApiTask(endpoint, subList);  // todo taskIds
+                    LogUtils.info("Stopping tasks locally: {}", subList.toString());
+                    for (String taskId : subList) {
+                        LocalEngine.stopApiTask(taskId);
+                    }
                 } catch (Exception e) {
                     LogUtils.error(e);
                 } finally {

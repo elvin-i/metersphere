@@ -1,6 +1,6 @@
 package io.metersphere.api.k8s;
 
-import io.metersphere.engine.EngineFactory;
+import io.metersphere.execute.engine.dispatch.LocalEngine;
 import io.metersphere.sdk.dto.api.task.TaskBatchRequestDTO;
 import io.metersphere.sdk.dto.api.task.TaskRequestDTO;
 import io.metersphere.system.base.BaseTest;
@@ -25,7 +25,7 @@ public class KubernetesExecTests extends BaseTest {
         TaskRequestDTO request = new TaskRequestDTO();
         TestResourceDTO resource = new TestResourceDTO();
         try{
-            EngineFactory.debugApi(request, resource);
+            LocalEngine.debugApi(request, resource);
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -37,7 +37,7 @@ public class KubernetesExecTests extends BaseTest {
         TaskRequestDTO request = new TaskRequestDTO();
         TestResourceDTO resource = new TestResourceDTO();
         try {
-            EngineFactory.runApi(request, resource);
+            LocalEngine.runApi(request, resource);
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -50,7 +50,7 @@ public class KubernetesExecTests extends BaseTest {
         TaskBatchRequestDTO request = new TaskBatchRequestDTO();
         TestResourceDTO resource = new TestResourceDTO();
         try {
-            EngineFactory.batchRunApi(request, resource);
+            LocalEngine.batchRunApi(request, resource);
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -63,7 +63,9 @@ public class KubernetesExecTests extends BaseTest {
         List<String> request = new ArrayList<>();
         TestResourceDTO resource = new TestResourceDTO();
         try {
-            EngineFactory.stopApiTask(request, resource);
+            for (String taskId : request) {
+                LocalEngine.stopApiTask(taskId);
+            }
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
         }

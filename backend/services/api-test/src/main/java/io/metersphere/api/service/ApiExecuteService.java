@@ -15,8 +15,8 @@ import io.metersphere.api.parser.TestElementParser;
 import io.metersphere.api.parser.TestElementParserFactory;
 import io.metersphere.api.service.definition.ApiDefinitionModuleService;
 import io.metersphere.api.utils.ApiDataUtils;
-import io.metersphere.engine.EngineFactory;
-import io.metersphere.engine.MsHttpClient;
+import io.metersphere.execute.engine.dispatch.LocalEngine;
+import io.metersphere.execute.engine.runner.LocalHttpClient;
 import io.metersphere.plugin.api.dto.ParameterConfig;
 import io.metersphere.plugin.api.spi.AbstractMsTestElement;
 import io.metersphere.project.domain.FileMetadata;
@@ -313,7 +313,7 @@ public class ApiExecuteService {
             taskInfo.setPerTaskSize(Optional.ofNullable(testResourceNodeDTO.getSingleTaskConcurrentNumber()).orElse(3));
             taskInfo.setPoolSize(testResourceNodeDTO.getConcurrentNumber());
 
-            String endpoint = MsHttpClient.getEndpoint(testResourceNodeDTO.getIp(), testResourceNodeDTO.getPort());
+            String endpoint = LocalHttpClient.getEndpoint(testResourceNodeDTO.getIp(), testResourceNodeDTO.getPort());
             LogUtils.info("开始发送请求【 {}_{} 】到 {} 节点执行", taskItem.getReportId(), taskItem.getResourceId(), endpoint);
             if (invalidNodeSet.contains(endpoint)) {
                 // 全部节点都异常，更新任务项状态
@@ -324,9 +324,9 @@ public class ApiExecuteService {
             }
             try {
                 if (ApiExecuteRunMode.isDebug(taskInfo.getRunMode())) {
-                    MsHttpClient.debugApi(endpoint, taskRequest);
+                    LocalHttpClient.debugApi(endpoint, taskRequest);
                 } else {
-                    MsHttpClient.runApi(endpoint, taskRequest);
+                    LocalHttpClient.runApi(endpoint, taskRequest);
                     // 更新状态项资源池信息
                     updateTaskItemNodeInfo(taskItem.getId(), testResourcePoolDTO, testResourceNodeDTO, execTaskItemMapper);
                 }
@@ -355,10 +355,10 @@ public class ApiExecuteService {
         taskInfo.setPoolSize(testResourceDTO.getConcurrentNumber());
         LogUtils.info("开始发送请求【 {}_{} 】到 K8S 资源池执行", taskItem.getReportId(), taskItem.getResourceId());
         if (ApiExecuteRunMode.isDebug(taskInfo.getRunMode())) {
-            EngineFactory.debugApi(taskRequest, testResourceDTO);
+            LocalEngine.debugApi(taskRequest, testResourceDTO);
         } else {
             try {
-                EngineFactory.runApi(taskRequest, testResourceDTO);
+                LocalEngine.runApi(taskRequest, testResourceDTO);
             } catch (Exception e) {
                 apiCommonService.updateTaskItemErrorMassage(taskItem.getId(), TaskItemErrorMessage.INVALID_RESOURCE_POOL);
                 throw e;
@@ -451,7 +451,7 @@ public class ApiExecuteService {
             boolean success = false;
             while (nodeIterator.hasNext()) {
                 TestResourceNodeDTO testResourceNode = nodeIterator.next();
-                String endpoint = MsHttpClient.getEndpoint(testResourceNode.getIp(), testResourceNode.getPort());
+                String endpoint = LocalHttpClient.getEndpoint(testResourceNode.getIp(), testResourceNode.getPort());
                 subTaskRequest.getTaskInfo().setPerTaskSize(Optional.ofNullable(testResourceNode.getSingleTaskConcurrentNumber()).orElse(3));
                 subTaskRequest.getTaskInfo().setPoolSize(testResourceNode.getConcurrentNumber());
                 try {
@@ -459,7 +459,7 @@ public class ApiExecuteService {
                             .map(TaskItem::getId)
                             .toList();
                     LogUtils.info("开始发送批量任务到 {} 节点执行:\n" + taskKeys, endpoint);
-                    MsHttpClient.batchRunApi(endpoint, subTaskRequest);
+                    LocalHttpClient.batchRunApi(endpoint, subTaskRequest);
 
                     success = true;
                     // 更新任务项的资源池信息
@@ -505,7 +505,7 @@ public class ApiExecuteService {
 
         taskInfo.setPoolSize(testResourceDTO.getConcurrentNumber());
         taskInfo.setPerTaskSize(testResourceDTO.getPodThreads());
-        EngineFactory.batchRunApi(taskRequest, testResourceDTO);
+        LocalEngine.batchRunApi(taskRequest, testResourceDTO);
     }
 
     private List<TaskBatchRequestDTO> getDistributeTaskBatchRequest(TaskBatchRequestDTO taskRequest, int distributeSize) {

@@ -1,6 +1,6 @@
 package io.metersphere.system.service;
 
-import io.metersphere.engine.EngineFactory;
+import io.metersphere.execute.engine.dispatch.LocalEngine;
 import io.metersphere.sdk.constants.HttpMethodConstants;
 import io.metersphere.sdk.constants.OperationLogConstants;
 import io.metersphere.sdk.constants.ResourcePoolTypeEnum;
@@ -89,7 +89,7 @@ public class TestResourcePoolService {
                 return false;
             }
         } else {
-            return EngineFactory.validateNamespaceExists(testResourceDTO);
+            return LocalEngine.validateNamespaceExists(testResourceDTO);
         }
     }
 

@@ -5,8 +5,8 @@ import com.github.pagehelper.page.PageMethod;
 import io.metersphere.api.domain.ApiReportRelateTask;
 import io.metersphere.api.domain.ApiReportRelateTaskExample;
 import io.metersphere.api.mapper.ApiReportRelateTaskMapper;
-import io.metersphere.engine.EngineFactory;
-import io.metersphere.engine.MsHttpClient;
+import io.metersphere.execute.engine.dispatch.LocalEngine;
+import io.metersphere.execute.engine.runner.LocalHttpClient;
 import io.metersphere.project.domain.Project;
 import io.metersphere.project.domain.ProjectApplication;
 import io.metersphere.project.domain.ProjectApplicationExample;
@@ -572,7 +572,7 @@ public class BaseTaskHubService {
                 var returnDTO = testResourcePoolService.getTestResourcePoolDetail(items.getFirst().getResourcePoolId());
                 BeanUtils.copyBean(testResourceDTO, returnDTO.getTestResourceReturnDTO());
                 testResourceDTO.setDeployName(key);
-                return EngineFactory.validateNamespaceExists(testResourceDTO);
+                return LocalEngine.validateNamespaceExists(testResourceDTO);
             }
         } catch (Exception e) {
             // Log the exception if needed
@@ -642,7 +642,6 @@ public class BaseTaskHubService {
     private void handleNodeTask(Map<String, List<ExecTaskItem>> nodeItem, boolean isItem) {
         //通过任务向节点发起停止
         nodeItem.forEach((node, items) -> {
-            String endpoint = "http://".concat(node);
             List<String> itemIds = new ArrayList<>();
             if (isItem) {
                 itemIds = items.stream().map(ExecTaskItem::getId).toList();
@@ -651,11 +650,13 @@ public class BaseTaskHubService {
             }
             SubListUtils.dealForSubList(itemIds, 100, subList -> {
                 try {
-                    LogUtils.info(String.format("开始发送停止请求到 %s 节点执行", endpoint), subList.toString());
-                    if (isItem) {
-                        MsHttpClient.stopApiTaskItem(endpoint, subList);
-                    } else {
-                        MsHttpClient.stopApiTask(endpoint, subList);
+                    LogUtils.info("Stopping tasks locally: {}", subList.toString());
+                    for (String taskId : subList) {
+                        if (isItem) {
+                            LocalEngine.stopApiTaskItem(taskId);
+                        } else {
+                            LocalEngine.stopApiTask(taskId);
+                        }
                     }
                 } catch (Exception e) {
                 }
@@ -666,9 +667,9 @@ public class BaseTaskHubService {
     private void handleK8STask(List<String> taskIds, TestResourcePoolReturnDTO testResourcePoolDTO) {
         SubListUtils.dealForSubList(taskIds, 100, subList -> {
             try {
-                TestResourceDTO testResourceDTO = new TestResourceDTO();
-                BeanUtils.copyBean(testResourceDTO, testResourcePoolDTO.getTestResourceReturnDTO());
-                EngineFactory.stopApiTask(subList, testResourceDTO);
+                for (String taskId : subList) {
+                    LocalEngine.stopApiTask(taskId);
+                }
             } catch (Exception e) {
                 LogUtils.error(e);
             }
@@ -768,9 +769,9 @@ public class BaseTaskHubService {
     private void handleK8STaskItem(List<String> itemIds, TestResourcePoolReturnDTO testResourcePoolDTO) {
         SubListUtils.dealForSubList(itemIds, 100, subList -> {
             try {
-                TestResourceDTO testResourceDTO = new TestResourceDTO();
-                BeanUtils.copyBean(testResourceDTO, testResourcePoolDTO.getTestResourceReturnDTO());
-                EngineFactory.stopApiTaskItem(subList, testResourceDTO);
+                for (String taskItemId : subList) {
+                    LocalEngine.stopApiTaskItem(taskItemId);
+                }
             } catch (Exception e) {
                 LogUtils.error(e);
             }
