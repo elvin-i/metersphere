@@ -16,7 +16,8 @@ import java.util.concurrent.TimeUnit;
 public class ExecuteEngineConfig {
 
     private static ExecutorService executorService;
-    private static StringRedisTemplate redisTemplate;
+
+    private static StringRedisTemplate stringRedisTemplate;
     
     @Value("${metersphere.execute-engine.pool-size:10}")
     private int poolSize;
@@ -56,12 +57,12 @@ public class ExecuteEngineConfig {
     }
 
     public static StringRedisTemplate getRedisTemplate() {
-        return redisTemplate;
+        return stringRedisTemplate;
     }
 
     @Resource
-    public void setRedisTemplate(StringRedisTemplate redisTemplate) {
-        ExecuteEngineConfig.redisTemplate = redisTemplate;
+    public void setStringRedisTemplate(StringRedisTemplate stringRedisTemplate) {
+        ExecuteEngineConfig.stringRedisTemplate = stringRedisTemplate;
     }
 
     public int getPoolSize() {
