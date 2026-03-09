@@ -1,0 +1,1 @@
+System.register(["./vue-legacy-D58MA6Z2.js","./index-legacy-CRU0oM9v.js"],function(e,t){"use strict";var n,r,s,c;return{setters:[e=>{n=e.j,r=e.n,s=e.u},e=>{c=e._}],execute:function(){e("M",c({name:"",props:{cacheName:{type:String,required:!0}},created(){this.$options.name=this.cacheName}},[["render",function(e,t,c,i,u,a){return n(),r("div",null,[s(e.$slots,"default")])}]]))}}});

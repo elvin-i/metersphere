@@ -1,0 +1,1 @@
+System.register(["./vue-legacy-D58MA6Z2.js"],function(t,e){"use strict";var l;return{setters:[t=>{l=t.a5}],execute:function(){t("u",l("global",{state:()=>({globalEvent:void 0}),getters:{getGlobalEvent:t=>t.globalEvent},actions:{dispatchGlobalEvent(t){this.globalEvent=t}}}))}}});

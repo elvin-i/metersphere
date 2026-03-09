@@ -1,0 +1,1 @@
+System.register(["./vue-legacy-D58MA6Z2.js"],function(e,t){"use strict";var u;return{setters:[e=>{u=e.r}],execute:function(){e("u",function(e=!1){const t=u(e);return{loading:t,setLoading:e=>{t.value=e},toggle:()=>{t.value=!t.value}}})}}});

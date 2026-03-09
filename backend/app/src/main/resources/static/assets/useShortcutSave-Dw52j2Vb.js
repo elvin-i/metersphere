@@ -1,0 +1,1 @@
+function u(e){const r=t=>{const c=t.ctrlKey||t.metaKey,n=t.key==="s";c&&n&&e&&(t.preventDefault(),e(t))};function o(){document.addEventListener("keydown",r)}function s(){document.removeEventListener("keydown",r)}return{registerCatchSaveShortcut:o,removeCatchSaveShortcut:s}}export{u};

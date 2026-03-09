@@ -1,0 +1,1 @@
+import{j as r,n as t,u as a}from"./vue-BLK9KiKA.js";import{_ as o}from"./index-CzkxLvPs.js";const s={name:"",props:{cacheName:{type:String,required:!0}},created(){this.$options.name=this.cacheName}};function n(e,c,p,i,m,d){return r(),t("div",null,[a(e.$slots,"default")])}const _=o(s,[["render",n]]);export{_ as M};

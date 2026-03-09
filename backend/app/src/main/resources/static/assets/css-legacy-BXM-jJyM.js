@@ -1,0 +1,1 @@
+System.register([],function(t,e){"use strict";return{execute:function(){t({a:function(...t){const e=t.filter(t=>t.endsWith("px")).map(t=>parseInt(t,10));return`${e.reduce((t,e)=>t+e,0)}px`},t:function(t){if(!t)return 0;const e=document.createElement("canvas").getContext("2d");return null!=e?e.measureText(t).width:0}})}}});

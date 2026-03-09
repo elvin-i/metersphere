@@ -1,0 +1,1 @@
+const e=/^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/,a=/^\d{11}$/,n=/^.{8,32}$/,s=/^(?=.*\d)(?=.*[a-zA-Z])[0-9a-zA-Z!@#$%^&*()_+.]+$/,o=/\.git$/;function r(t){return e.test(t)}function i(t){return a.test(t)}function d(t){return n.test(t)}function c(t){return s.test(t)}function u(t){return o.test(t)}export{d as a,r as b,i as c,u as d,c as v};

@@ -1,0 +1,1 @@
+import{e as o,ae as a,af as r,j as s,n}from"./vue-BLK9KiKA.js";const f=o({__name:"index",setup(c){const e=a(),t=r().params.path;return e.replace({path:t}),(u,_)=>(s(),n("div"))}});export{f as default};

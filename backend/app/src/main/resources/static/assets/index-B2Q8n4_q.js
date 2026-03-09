@@ -1,0 +1,1 @@
+import{j as e,n as t,m as a}from"./vue-BLK9KiKA.js";import{_ as o}from"./index-CzkxLvPs.js";const c={},r={class:"ms-ai-tag"};function n(_,s){return e(),t("div",r,[...s[0]||(s[0]=[a("div",{class:"ms-ai-tag-text"}," AI ",-1)])])}const m=o(c,[["render",n],["__scopeId","data-v-4ef7cdbf"]]);export{m as M};

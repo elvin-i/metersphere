@@ -1,0 +1,1 @@
+import{a5 as e}from"./vue-BLK9KiKA.js";const l=e("global",{state:()=>({globalEvent:void 0}),getters:{getGlobalEvent(t){return t.globalEvent}},actions:{dispatchGlobalEvent(t){this.globalEvent=t}}});export{l as u};

@@ -1,0 +1,1 @@
+function r(...t){const n=t.filter(e=>e.endsWith("px")).map(e=>parseInt(e,10)).reduce((e,s)=>e+s,0);return"".concat(n,"px")}function c(t){if(!t)return 0;const n=document.createElement("canvas").getContext("2d");return n!=null?n.measureText(t).width:0}export{r as a,c as t};

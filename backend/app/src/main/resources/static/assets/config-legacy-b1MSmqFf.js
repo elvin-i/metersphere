@@ -1,0 +1,1 @@
+System.register(["./index-legacy-CRU0oM9v.js"],function(e,a){"use strict";var t;return{setters:[e=>{t=e.a}],execute:function(){const{t:a}=t();e("p",[{value:"PREPARED",label:a("caseManagement.caseReview.unStart")},{value:"UNDERWAY",label:a("caseManagement.caseReview.going")},{value:"COMPLETED",label:a("caseManagement.caseReview.finished")}])}}});

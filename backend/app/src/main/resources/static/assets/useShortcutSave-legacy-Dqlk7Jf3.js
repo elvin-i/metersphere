@@ -1,0 +1,1 @@
+System.register([],function(e,t){"use strict";return{execute:function(){e("u",function(e){const t=t=>{const n=t.ctrlKey||t.metaKey,r="s"===t.key;n&&r&&e&&(t.preventDefault(),e(t))};return{registerCatchSaveShortcut:function(){document.addEventListener("keydown",t)},removeCatchSaveShortcut:function(){document.removeEventListener("keydown",t)}}})}}});

@@ -1,0 +1,1 @@
+import{a}from"./index-CzkxLvPs.js";const{t:e}=a(),s=[{value:"PREPARED",label:e("caseManagement.caseReview.unStart")},{value:"UNDERWAY",label:e("caseManagement.caseReview.going")},{value:"COMPLETED",label:e("caseManagement.caseReview.finished")}];export{s as p};

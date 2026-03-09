@@ -1,0 +1,1 @@
+System.register(["./ms-tag.vue_vue_type_style_index_0_lang-legacy-BqgiDCXA.js","./vue-legacy-D58MA6Z2.js","./index-legacy-CRU0oM9v.js","./arco-legacy-8lMDxU1t.js","./codeEditor-legacy-Dkx8e5HJ.js"],function(e,l){"use strict";return{setters:[l=>{l._,e("default",l._)},null,null,null,null],execute:function(){}}});

@@ -128,7 +128,7 @@
     "fast-glob": "^3.3.2",
     "husky": "^8.0.3",
     "jsdom": "^22.1.0",
-    "less": "^4.2.0",
+    "less": "4.2.0",
     "less-loader": "^11.1.4",
     "lint-staged": "^13.3.0",
     "postcss": "^8.4.45",
